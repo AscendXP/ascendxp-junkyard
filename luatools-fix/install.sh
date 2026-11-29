@@ -57,3 +57,5 @@ fi
 
 echo ""
 echo "Installation completed successfully!"
+killall steam 2>/dev/null || true
+killall lumen 2>/dev/null || true
