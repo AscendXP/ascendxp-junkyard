@@ -1,18 +1,16 @@
 %if 0%{?fedora}
 %global buildforkernels akmod
 %global debug_package %{nil}
+%global __strip /bin/true
 %global __akmods_install true
 %endif
-
 Name:           aic8800d80-kmod
 Version:        1.0.0
 Release:        1%{?dist}
 Summary:        AIC8800D80 USB Wi-Fi and Bluetooth kernel modules
-
 License:        GPL-2.0-only
 URL:            https://github.com/shenmintao/aic8800d80
 Source0:        https://github.com/shenmintao/aic8800d80/archive/refs/heads/main.zip
-
 BuildRequires:  kmodtool
 BuildRequires:  unzip
 BuildRequires:  gcc
