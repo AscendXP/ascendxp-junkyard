@@ -17,6 +17,7 @@ BuildRequires:  gcc
 BuildRequires:  make
 BuildRequires:  elfutils-libelf-devel
 Requires:       akmods
+Conflicts:      aic8800d80-legacy-mcu1-kmod
 
 %{?systemd_ordering}
 %{expand:%(kmodtool --target %{_target_cpu} --repo fedora --kmodname %{name} %{?buildforkernels:--%{buildforkernels}} %{?kernels:--for-kernels "%{?kernels}"} 2>/dev/null)}
