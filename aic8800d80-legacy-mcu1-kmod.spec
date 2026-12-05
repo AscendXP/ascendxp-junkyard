@@ -41,6 +41,15 @@ for AIC8800D80 wireless adapters.
 %setup -q -c -T
 unzip -q %{SOURCE0}
 
+# Enable the kernel request_firmware() API
+sed -i 's/^export CONFIG_USE_FW_REQUEST = n/export CONFIG_USE_FW_REQUEST = y/' \
+    aic8800d80-legacy-mcu1/drivers/aic8800/Makefile
+
+grep -q '^export CONFIG_USE_FW_REQUEST = y' \
+    aic8800d80-legacy-mcu1/drivers/aic8800/Makefile \
+    || { echo "ERROR: could not enable CONFIG_USE_FW_REQUEST"; exit 1; }
+
+
 for kernel_version in %{?kernel_versions}; do
     kver="${kernel_version%%___*}"
 
